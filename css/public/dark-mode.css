@@ -58,7 +58,7 @@ html[data-theme="dark"] .header .header-move1 {
   box-shadow: 0 10px 36px rgba(0, 0, 0, 0.3);
 }
 html[data-theme="dark"] .header-body-background,
-html[data-theme="dark"] .post-header-background,
+html[data-theme="dark"] .post-header-background:not(.post-header-banner),
 html[data-theme="dark"] .post-header-color,
 html[data-theme="dark"] .about-header-background,
 html[data-theme="dark"] .header-bg {
@@ -165,6 +165,7 @@ html[data-theme="dark"] .footer .Copyright,
 html[data-theme="dark"] .footer .contact a {
   color: #aebbd0 !important;
 }
+html[data-theme="dark"] .home .home-news,
 html[data-theme="dark"] #article a,
 html[data-theme="dark"] #article.about-content-info a,
 html[data-theme="dark"] .post #post-toc ol .toc-text {

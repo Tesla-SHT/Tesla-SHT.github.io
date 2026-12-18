@@ -41,7 +41,7 @@
   margin: 32px 0 24px;
   color: #12183a;
   font-weight: 500;
-  font-size: 30px;
+  font-size: 3em;
   line-height: 1.6;
 }
 .post-header-background-content .post-header-tag {
@@ -167,6 +167,24 @@
 .post-header-color {
   background: linear-gradient(0deg, #f1f5fb, #f9fcff) !important;
 }
+.post-header-banner {
+  background: linear-gradient(90deg, rgba(12, 24, 41, 0.84), rgba(12, 24, 41, 0.06)), var(--banner-image) 88% 42% / cover;
+}
+.post-header-banner:before {
+  display: none;
+}
+.post-header-banner .post-header-info-author {
+  flex-wrap: wrap;
+  row-gap: 10px;
+}
+@media screen and (max-width: 800px) {
+  .post-header-banner {
+    background-image: linear-gradient(rgba(12, 24, 41, 0.55), rgba(12, 24, 41, 0.7)), var(--banner-image);
+  }
+  .post-header-banner h1 {
+    font-size: clamp(1.75em, 8vw, 3em);
+  }
+}
 .post-content {
   display: flex;
   max-width: 1160px;
@@ -182,6 +200,23 @@
   margin: 60px 80px;
   font-size: 1.1rem;
   transition: all 0.4s ease-in-out;
+}
+.post-content-info .rollouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 20px;
+  margin: 24px 0;
+}
+.post-content-info .rollouts video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+}
+.post-content-info .rollouts figcaption {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
 }
 .post-paging {
   display: flex;
@@ -261,6 +296,15 @@
   }
 }
 @media screen and (max-width: 600px) {
+  .post-header-banner + .post-content #article p {
+    text-align: left;
+  }
+  .post-header-banner + .post-content #article code {
+    overflow-wrap: anywhere;
+  }
+  .post-header-banner + .post-content #article pre code {
+    white-space: pre-wrap;
+  }
   .post-content-info {
     margin: 40px 20px;
   }

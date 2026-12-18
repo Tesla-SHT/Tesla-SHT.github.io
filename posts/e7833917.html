@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html>
+<script>
+	var _hmt = _hmt || [];
+	(function () {
+		var hm = document.createElement("script");
+		hm.src = "https://hm.baidu.com/hm.js?778413f3c91ae3853a75e27cdbc2cf91";
+		var s = document.getElementsByTagName("script")[0];
+		s.parentNode.insertBefore(hm, s);
+	})();
+</script>
+
+
+<head>
+	
+<title>BlinkMimic2-HOI-Tesla's Blog</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="color-scheme" content="light dark">
+<link rel="shortcut icon" type="image/x-icon" href="/image/favicon.ico">
+
+<script>
+  (function () {
+    var key = 'quiet-theme';
+    var savedTheme = null;
+    try {
+      savedTheme = localStorage.getItem(key);
+    } catch (error) {}
+    var hour = new Date().getHours();
+    var theme = savedTheme || (hour >= 18 || hour < 6 ? 'dark' : 'light');
+    document.documentElement.setAttribute('data-theme', theme);
+  })();
+</script>
+
+<link rel="stylesheet" href="/css/index.css">
+
+
+
+
+<meta name="keywords" content="Robotics,Humanoid,Motion Imitation,">
+<meta name="description" content="What happens after a Unitree G1 lets go?">
+
+
+<script src="/js/jquery.min.js"></script>
+
+
+<script src="/js/index.js"></script>
+
+
+<script src="/js/fancybox.umd.js"></script>
+
+
+<script src="/js/fancybox-images.js"></script>
+
+
+<script src="/js/gitalk.min.js"></script>
+
+
+<script src="/js/hljs.min.js"></script>
+ 
+<script>hljs.highlightAll();</script>
+
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+<body>
+	
+	<div class="header">
+		<div class="header-top" id="header-top">
+			<div class="h-left">
+				<a href="/">
+					<img src="/image/logo.png" alt="Quiet">
+				</a>
+			</div>
+			<div class="h-right">
+				<ul>
+					
+						
+								<li>
+									<a href="/">
+										HOME
+									</a>
+									<span class="dot"></span>
+								</li>
+								
+									
+						
+								<li>
+									<a href="/archives">
+										ARCHIVE
+									</a>
+									<span class="dot"></span>
+								</li>
+								
+									
+						
+								<li>
+									<a href="/categories">
+										CATEGORIES
+									</a>
+									<span class="dot"></span>
+								</li>
+								
+									
+						
+								<li>
+									<a href="/tags">
+										TAGS
+									</a>
+									<span class="dot"></span>
+								</li>
+								
+									
+						
+								<li>
+									<a href="/links">
+										LINKS
+									</a>
+									<span class="dot"></span>
+								</li>
+								
+									
+						
+								<li>
+									<a href="/about">
+										ABOUT
+									</a>
+									<span class="dot"></span>
+								</li>
+								
+									
+				</ul>
+			</div>
+			<button class="search-toggle" id="search-toggle" type="button" aria-label="打开站内搜索" title="打开站内搜索" data-search-index="/search.json">
+				<svg class="search-toggle-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+					<path d="M10.8 4a6.8 6.8 0 105.1 11.3l3.4 3.4 1.4-1.4-3.4-3.4A6.8 6.8 0 0010.8 4zm0 2a4.8 4.8 0 110 9.6 4.8 4.8 0 010-9.6z"></path>
+				</svg>
+			</button>
+			<button class="theme-toggle" id="theme-toggle" type="button" aria-label="切换暗黑模式" title="切换暗黑模式">
+				<svg class="theme-toggle-icon theme-toggle-icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+					<path d="M6.76 4.84l-1.8-1.79-1.41 1.41 1.79 1.8 1.42-1.42zm10.48 0l1.79-1.79 1.42 1.41-1.8 1.8-1.41-1.42zM12 4V1h-2v3h2zm0 19v-3h-2v3h2zm8-10h3v-2h-3v2zM1 13h3v-2H1v2zm4.34 4.74l-1.79 1.8 1.41 1.41 1.8-1.79-1.42-1.42zm13.31 0l-1.41 1.42 1.79 1.79 1.42-1.41-1.8-1.8zM11 7a5 5 0 100 10 5 5 0 000-10z"></path>
+				</svg>
+				<svg class="theme-toggle-icon theme-toggle-icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+					<mask id="theme-toggle-moon-mask">
+						<rect width="24" height="24" fill="#fff"></rect>
+						<circle cx="15.4" cy="8.2" r="6.5" fill="#000"></circle>
+					</mask>
+					<circle cx="11.2" cy="12.2" r="8.8" mask="url(#theme-toggle-moon-mask)"></circle>
+				</svg>
+			</button>
+			<div class="h-right-close">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+					<path fill="none" d="M0 0h24v24H0z" />
+					<path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z" fill="rgba(68,68,68,1)" />
+				</svg>
+			</div>
+		</div>
+	</div>
+	<div class="search-panel" id="search-panel" aria-hidden="true">
+		<div class="search-panel-backdrop" data-search-close></div>
+		<div class="search-panel-dialog" role="dialog" aria-modal="true" aria-labelledby="search-panel-title">
+			<div class="search-panel-header">
+				<h2 id="search-panel-title">Search</h2>
+				<button class="search-panel-close" type="button" aria-label="关闭搜索" title="关闭搜索" data-search-close>
+					<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+						<path d="M6.4 5L5 6.4l5.6 5.6L5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6 6.4 5z"></path>
+					</svg>
+				</button>
+			</div>
+			<label class="search-panel-input-wrap" for="search-panel-input">
+				<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="21" height="21" aria-hidden="true">
+					<path d="M10.8 4a6.8 6.8 0 105.1 11.3l3.4 3.4 1.4-1.4-3.4-3.4A6.8 6.8 0 0010.8 4zm0 2a4.8 4.8 0 110 9.6 4.8 4.8 0 010-9.6z"></path>
+				</svg>
+				<input id="search-panel-input" type="search" placeholder="Search posts" autocomplete="off" spellcheck="false">
+			</label>
+			<div class="search-panel-status" id="search-panel-status" aria-live="polite"></div>
+			<div class="search-panel-results" id="search-panel-results"></div>
+		</div>
+	</div>
+	<script>
+		var _hmt = _hmt || [];
+		(function() {
+		  var hm = document.createElement("script");
+		  hm.src = "https://hm.baidu.com/hm.js?b64ccbf090646c00052d5344987a6c91";
+		  var s = document.getElementsByTagName("script")[0]; 
+		  s.parentNode.insertBefore(hm, s);
+		})();
+	</script>
+		
+		
+	<div class="sidebar">
+    <div class="topo">
+        <h2>Tesla</h2>
+    </div>
+    <ul>
+        
+        <li>
+            <a href="/">HOME</a>
+        </li>
+        
+        <li>
+            <a href="/archives">ARCHIVE</a>
+        </li>
+        
+        <li>
+            <a href="/categories">CATEGORIES</a>
+        </li>
+        
+        <li>
+            <a href="/tags">TAGS</a>
+        </li>
+        
+        <li>
+            <a href="/links">LINKS</a>
+        </li>
+        
+        <li>
+            <a href="/about">ABOUT</a>
+        </li>
+        
+    </ul>
+    <div class="my_foot">
+        
+        <a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT">
+            <img src="https://cdn.jsdelivr.net/gh/duogongneng/MyBlogImg/imggithub.png" alt="Quiet主题">
+        </a>
+        
+    </div>
+</div>
+<div class='shelter'>
+</div>
+<style>
+    .shelter{
+        background-color: #333;
+        opacity:0.5;
+        cursor: pointer;
+        display: none; 
+        position: fixed;
+        left: 0;
+        top: 0; 
+        right: 0;
+        bottom: 0;
+        z-index: 1998;
+    }
+    .sidebar {
+        width: 66%;
+        height: 100%;
+        position: fixed;
+        top: 0;
+        right: -100%;
+        bottom: 0;
+        background: #fff;
+        z-index: 1999;
+        text-align: center;
+        box-shadow: -6px 0 20px rgba(98, 94, 94, .815);
+    }
+
+    .topo {
+        width: 100%;
+        height: 200px;
+        background: url(https://api.ixiaowai.cn/gqapi/gqapi.php) no-repeat;
+        background-size: 100% 100%;
+        position: relative;
+        display: flex;
+        align-items: flex-end
+    }
+
+    .topo h2 {
+        color: #fff;
+        z-index: 1;
+        position: relative;
+        margin: 0 0 10px 10px;
+        font-size: 1.2em;
+        box-sizing: border-box
+    }
+
+    .topo:before {
+        content: '';
+        background-image: url(/image/pattern.png);
+        background-repeat: repeat;
+        height: 100%;
+        left: 0;
+        position: absolute;
+        top: 0;
+        width: 100%;
+        z-index: 1
+    }
+
+    .sidebar ul {
+        width: 100%;
+        margin-top: 50px
+    }
+
+    .sidebar ul li {
+        height: 50px;
+        list-style: none;
+        font-size: 1.2em;
+        text-align: right;
+        margin-right: 10px
+    }
+
+    .sidebar ul li a {
+        display: grid;
+        color: #5d606a;
+        text-overflow: ellipsis;
+        width: 100%;
+        text-decoration: none
+    }
+
+    .my_foot {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 10px;
+        position: absolute;
+        bottom: 0
+    }
+
+    .my_foot a {
+        text-decoration: none;
+        margin-right: 10px;
+        display: inline-block
+    }
+
+    .my_foot a img {
+        width: 30px;
+        height: 30px
+    }
+</style>
+
+<script>
+    $( function () {
+	$( '.h-right-close>svg' )
+		.click( function () {
+			$( '.sidebar' )
+				.animate( {
+					right: "0"
+				}, 500 );
+			$( '.shelter' )
+				.fadeIn( "slow" )
+		} );
+	$( '.shelter' )
+		.click( function ( e ) {
+			$( '.sidebar' )
+				.animate( {
+					right: "-100%"
+				}, 500 );
+			$( '.shelter' )
+				.fadeOut( "slow" )
+		} )
+} )
+
+</script>
+
+
+<div class="post">
+    
+<div class="post-header-background post-header-img post-header-banner"
+    
+    style="--banner-image: url('/images/BlinkMimic2-HOI/banner.webp')"
+    
+>
+    <div class="post-header-background-content">
+        <ul class="post-header-tag">
+            
+            
+            <li><a href="/tags/Robotics/">Robotics</a></li>
+            
+            <li><a href="/tags/Humanoid/">Humanoid</a></li>
+            
+            <li><a href="/tags/Motion-Imitation/">Motion Imitation</a></li>
+            
+            
+        </ul>
+        
+        <h1 style="-webkit-text-stroke: 0.2px #000000;">BlinkMimic2-HOI</h1>
+        <div class="post-header-info">
+            <div class="post-header-info-author">
+                
+                    <svg t="1604839279282" class="icon" viewBox="0 0 1024 1024" version="1.1"
+                        xmlns="http://www.w3.org/2000/svg" p-id="2901" width="20" height="20">
+                        <path
+                            d="M513 956.3c-247.7 0-448-200.3-448-448S265.3 66.2 513 66.2s448 200.3 448 448-200.3 442.1-448 442.1z m0-830.9c-212.2 0-388.8 170.7-388.8 388.8C124.2 726.3 294.9 903 513 903c212.2 0 388.8-170.7 388.8-388.8S725.2 125.4 513 125.4z m0 430.2c-94.2 0-170.7-76.5-170.7-170.7S418.8 207.8 513 207.8s170.7 76.5 170.7 170.7S607.2 555.6 513 555.6z m0-289.1c-64.6 0-112 52.8-112 112s47.4 117.9 112 117.9 112-52.8 112-112-47.4-117.9-112-117.9z m0 689.8c-135.7 0-259-58.7-341.9-158.9l-11.8-17.8 11.8-17.8c76.5-117.9 206.2-188.5 347.8-188.5 135.7 0 265 64.6 341.9 182.6l11.8 17.8-11.8 17.8C778 897.1 648.7 956.3 513 956.3zM230.3 773.2C300.9 849.7 406.9 897 513 897c112 0 218.1-47.4 288.6-129.8-70.5-88.2-170.7-135.6-282.7-135.6s-218.1 53.3-288.6 141.6z"
+                            p-id="2902" fill="#ffffff"></path>
+                    </svg>
+                    
+                <span class="post-header-info-author-text"> <a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT">Haotian Shen</a></span>
+                <div class="post-header-info-author-categories">
+                    
+                         <a href="../../../../categories/Projects/" target="_blank" >Projects</a>
+                    
+                </div>
+                <p>2026-12-18 16:30:00</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+    <div class="post-content" id="content">
+  
+  <div id="article" class="post-content-info">
+    
+
+    <p>Of the eight motions I tested, lifting a stamp gave me the smallest tracking error. The stamp stayed just <strong>1.40 cm</strong> from its reference position on average. The basket was a little farther off at <strong>1.68 cm</strong>. Yet the basket passed my test and the stamp failed. The difference showed up in the last half-second, after the robot let go.</p>
+<p>I built <a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT/BlinkMimic2-HOI">BlinkMimic2-HOI</a> to study human–object interaction (HOI) with a 41-DoF Unitree G1 and Inspire hands in MuJoCo. In the clips below, the translucent blue robot and object show the reference. The solid ones show what happened in simulation.</p>
+<div class="rollouts">
+  <figure>
+    <video controls playsinline muted preload="metadata" poster="/images/BlinkMimic2-HOI/transfer_basket.webp" src="/images/BlinkMimic2-HOI/transfer_basket.mp4" aria-label="G1 transfers a basket to the table and back in MuJoCo"></video>
+    <figcaption>Basket transfer · The basket comes to rest after release.</figcaption>
+  </figure>
+  <figure>
+    <video controls playsinline muted preload="metadata" poster="/images/BlinkMimic2-HOI/grab_stamp_s8.webp" src="/images/BlinkMimic2-HOI/grab_stamp_s8.mp4" aria-label="G1 picks up a stamp and sets it back down in MuJoCo"></video>
+    <figcaption>Stamp lift · The stamp keeps rotating slightly on the table.</figcaption>
+  </figure>
+</div>
+<h2 id="Teaching-G1-to-handle-objects">Teaching G1 to handle objects</h2>
+<p>I adapted Jiayu Li’s <a target="_blank" rel="noopener" href="https://github.com/jyl681/blinkmimic2">BlinkMimic 2</a> to train a separate policy for each interaction. I used retargeted motions from our <a target="_blank" rel="noopener" href="https://dexweave.github.io/">DexWeave</a> work for the HUMOTO and GRAB examples. Each reference gives the robot a sequence of poses to follow at 50 Hz.</p>
+<p>First I train the policy to follow the body and finger motion without the object. A learned world model lets the policy practice short stretches of the motion.</p>
+<p>Then I put the object into the simulation and fine-tune the policy with proximal policy optimization (PPO) in MuJoCo-Warp. At this point the fingers have to make contact at the right time. Close them a little late and the hands can follow the right path while the basket stays behind.</p>
+<p>Neither stage needs a teacher policy. With 1,024 parallel environments on one RTX 4090, the two stages took about <strong>49 minutes per policy</strong> on average across six runs with 4,800 PPO updates each.</p>
+<h2 id="The-last-half-second">The last half-second</h2>
+<p>I replayed the <a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT/BlinkMimic2-HOI/tree/cc89ecd/pretrained">first eight policies</a> from frame zero. All eight reached the end of their references, with a mean object position error of <strong>2.87 cm</strong> in world coordinates. <strong>Five of the eight</strong> also passed the physical checks for contact, support and release.</p>
+<p>When the reference ends with the object at rest, I check the last 25 frames. The object has to stay on its support, clear of the robot. I measure how far it moves, how much its orientation changes and how fast it rotates.</p>
+<p>The stamp stayed on the table and moved only <strong>1.6 mm</strong> during that window. But its root mean square angular speed was <strong>1.56 rad/s</strong>, well above the <strong>0.10 rad/s</strong> limit. A small wobble is easy to miss at normal playback speed. Now, when I look at a placement, I check the object’s motion after the fingers open.</p>
+<h2 id="Replay-the-basket-on-a-CPU">Replay the basket on a CPU</h2>
+<p>The <a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT/BlinkMimic2-HOI">GitHub repository</a> includes the ONNX policies, motion references and object meshes. On a Linux desktop with <a target="_blank" rel="noopener" href="https://docs.astral.sh/uv/">uv</a>, you can watch the basket transfer without training a policy.</p>
+<pre><code class="language-bash">git clone https://github.com/Tesla-SHT/BlinkMimic2-HOI.git
+cd BlinkMimic2-HOI
+uv sync --frozen --python 3.11
+uv run --frozen python scripts/blink_hoi.py \
+  replay transfer_basket --viewer
+</code></pre>
+<p>You can also reproduce the stamp’s <a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT/BlinkMimic2-HOI#physical-hoi-evaluation">physical evaluation</a> on a headless machine.</p>
+<pre><code class="language-bash">uv run --frozen python scripts/blink_hoi.py \
+  eval grab_stamp_s8 --output runs/stamp
+</code></pre>
+<p>Expect the evaluator to print <code>failed</code> for this policy. Open <code>runs/stamp/grab_stamp_s8-nominal/report.json</code> and look under <code>post_release_settling</code> to see which check it missed.</p>
+
+  </div>
+  <div id=""></div>
+</div>
+
+<script>
+  
+Fancybox.bind('[data-fancybox="fancybox-gallery-img"]', {
+  dragToClose: true,
+  Toolbar: true,
+  closeButton: "top",
+  Image: {
+    zoom: true,
+  },
+  on: {
+    initCarousel: (fancybox) => {
+      const slide = fancybox.Carousel.slides[fancybox.Carousel.page];
+      fancybox.$container.style.setProperty(
+        "--bg-image",
+        `url("${slide.$thumb.src}")`
+      );
+    },
+    "Carousel.change": (fancybox, carousel, to, from) => {
+      const slide = carousel.slides[to];
+      fancybox.$container.style.setProperty(
+        "--bg-image",
+        `url("${slide.$thumb.src}")`
+      );
+    },
+  },
+});
+</script>
+
+<style>
+    #noneimg img {
+        display: none;
+        z-index: 9999;
+        /* width: 600px !important; */
+        min-width: 0%;
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 0px;
+        position: fixed;
+        box-shadow: 0 0 0px #c3c3c300 !important;
+        left: 0;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        margin: auto !important;
+    }
+
+    @media screen and (max-width:600px) {
+        #noneimg img {
+            max-width: 88%
+        }
+    }
+</style>
+
+    <div class="post-paging">
+    
+
+    
+    <a href="/posts/79c4b1aa.html">
+        <div class="post-paging-next">
+            <span>下一篇</span>
+            <p>BeyondMimic</p>
+        </div>
+    </a>
+    
+</div>
+
+</div>
+		
+<div class="footer">
+	<div class="Copyright">
+		©2026 By Tesla <!--Here to change foot-->
+	</div>
+	<div class="contact">
+		
+		<a target="_blank" rel="noopener" href="https://github.com/Tesla-SHT">
+			<img src="https://cdn.jsdelivr.net/gh/duogongneng/MyBlogImg/imggithub.png" alt="Quiet主题">
+		</a>
+		
+	</div>
+</div>
+
+<script src="/js/gotop.js"></script>
+
+
+<style type="text/css">
+    @media screen and (min-width: 600px) {
+        .goTop>span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 10px;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            opacity: 0.8;
+            background: rgba(18, 24, 58, 0.06);
+            text-align: center;
+            transition: border .5s;
+            border: 1px solid rgba(18, 24, 58, 0.06);
+
+            -moz-transition: border .5s;
+            /* Firefox 4 */
+            -webkit-transition: border .5s;
+            /* Safari 和 Chrome */
+            -o-transition: border .5s;
+            /* Opera */
+        }
+
+        .goTop>span:hover {
+            border: 1px solid #6680B3;
+        }
+
+
+        .goTop {
+            position: fixed;
+            right: 30px;
+            bottom: 80px;
+        }
+
+        .goTop>span>svg {
+            width: 20px;
+            height: 20px;
+            opacity: 0.7;
+        }
+
+    }
+
+    @media screen and (max-width: 600px) {
+        .goTop {
+            display: none;
+        }
+    }
+</style>
+<div class="goTop" id="js-go_top">
+    <span>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">
+            <g>
+                <path d="M13 12v8h-2v-8H4l8-8 8 8z"></path>
+            </g>
+        </svg>
+    </span>
+</div>
+<script>
+    $( '#js-go_top' )
+	.gotoTop( {
+		offset: 500,
+		speed: 300,
+		animationShow: {
+			'transform': 'translate(0,0)',
+			'transition': 'transform .5s ease-in-out'
+		},
+		animationHide: {
+			'transform': 'translate(100px,0)',
+			'transition': 'transform .5s ease-in-out'
+		}
+	} );
+</script>
+
+
+<!-- Baidu Analytics -->
+<script defer>
+    var _hmt = _hmt || [];
+    (function () {
+        var hm = document.createElement("script");
+        hm.src = "https://hm.baidu.com/hm.js?4b5fe1472f22fadsfs";
+        var s = document.getElementsByTagName("script")[0];
+        s.parentNode.insertBefore(hm, s);
+    })();
+</script>
+
+
+
+<script>
+	console.log('\n %c Hexo-Quiet 主题 %c https://github.com/79e/hexo-theme-quiet \n', 'color: #fadfa3; background: #030307; padding:5px 0;', 'background: #fadfa3; padding:5px 0;')
+</script>
+
+</body>
+
+</html>
