@@ -70,7 +70,14 @@
 	}
 }
 
+.about-content:has(:target) {
+	transition: none;
+}
+
 #article.about-content-info {
+	h2, .publication-item {
+		scroll-margin-top: 110px;
+	}
 	h2 {
 		margin: 42px 0 18px;
 		padding-left: 0;

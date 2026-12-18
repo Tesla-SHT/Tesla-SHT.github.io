@@ -32,6 +32,10 @@ comments: false
 
 <div class="news-scroll">
   <div class="news-item">
+    <div class="news-date">Dec, 2026</div>
+    <div class="news-body">🎉 <strong>[ICLR 2027]</strong> Our papers <a href="#DexWeave">DexWeave</a> and <a href="#MoGeFi">MoGeFi</a> were accepted to ICLR 2027.</div>
+  </div>
+  <div class="news-item">
     <div class="news-date">Sep, 2026</div>
     <div class="news-body">🎉 <strong>[Preprint]</strong> Our paper <a href="https://dexweave.github.io/" target="_blank" rel="noopener">DexWeave</a> is available on arXiv.</div>
   </div>
@@ -70,8 +74,8 @@ comments: false
 <p class="pub-note">* denotes equal contribution. &dagger; denotes corresponding author.</p>
 
 <div class="publication-list">
-  <article class="publication-item">
-    <div class="pub-venue">arXiv 2026</div>
+  <article class="publication-item" id="DexWeave">
+    <div class="pub-venue">ICLR 2027</div>
     <div class="pub-body">
       <div class="pub-figure">
         <img src="/images/DexWeave/teaser.webp" alt="DexWeave humanoid loco-manipulation examples">
@@ -80,6 +84,19 @@ comments: false
       <p class="pub-authors">Naichuan Sun*, <strong>Haotian Shen*</strong>, Yizhang Zhang, Luying Feng, Haoze Wang, Yuanbo Xiangli, Yaochu Jin, Peidong Liu&dagger;</p>
       <p class="pub-summary">Interaction-consistent motion retargeting and whole-body policy learning for dexterous humanoid loco-manipulation from human demonstrations.</p>
       <p class="pub-links"><a href="https://dexweave.github.io/" target="_blank" rel="noopener">Project</a> · <a href="https://arxiv.org/abs/2609.34724" target="_blank" rel="noopener">arXiv</a> · <a href="https://github.com/WU-CVGL/DexWeave" target="_blank" rel="noopener">Code</a></p>
+    </div>
+  </article>
+
+  <article class="publication-item" id="MoGeFi">
+    <div class="pub-venue">ICLR 2027</div>
+    <div class="pub-body">
+      <div class="pub-figure">
+        <img src="/images/MoGeFi/framework.png" alt="MoGeFi uses the difference between predicted and target joint positions to correct each motion update">
+      </div>
+      <h3>MoGeFi: Learning Geometric Feedback for Few-Step Human Motion Generation</h3>
+      <p class="pub-authors">Chi Wang, Lingzhe Zhao, <strong>Haotian Shen</strong>, Qi Xu, Dongxu Wei, Jin Liu, Peidong Liu</p>
+      <p class="pub-summary">MoGeFi generates human motion from text in one or a few steps. When given joint targets, it estimates where the joints will land at each step and uses the error to steer the next update.</p>
+      <p class="pub-links"><a href="https://anonymous.4open.science/w/MoGeFi/index.html" target="_blank" rel="noopener">Project</a> · <a href="https://openreview.net/forum?id=wcae0JKDe0" target="_blank" rel="noopener">OpenReview</a></p>
     </div>
   </article>
 
@@ -185,6 +202,10 @@ comments: false
 </div>
 
 ## Blog
+
+<p>
+  <a href="/posts/e7833917.html"><strong>BlinkMimic2-HOI</strong></a> · How I trained a Unitree G1 to handle objects in MuJoCo and tested what happens after it lets go. <a href="https://github.com/Tesla-SHT/BlinkMimic2-HOI" target="_blank" rel="noopener">GitHub</a>
+</p>
 
 <p>
   I also use this site to keep academic notes, technical write-ups, and occasional personal records. It is a small place for thinking aloud while I learn.

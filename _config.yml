@@ -67,6 +67,9 @@ index_generator:
 
 ## ��ҳ���²��� Ĭ�� 'card' ��ѡ�� 'block-card'
 home_layout: card
+home_news:
+  text: DexWeave and MoGeFi accepted at ICLR 2027
+  url: /about/#Publications
 
 # Category & Tag
 default_category: uncategorized

@@ -1,16 +1,21 @@
-<div class="post-header-background <%- theme.is_article_img?'post-header-img':'post-header-color' %>"
-    style="background: url('<%- theme.is_article_img ?  theme.default_cover : null %>')" 
+<% const banner = theme.is_article_img && page.banner; %>
+<div class="post-header-background <%- theme.is_article_img?'post-header-img':'post-header-color' %> <%= banner ? 'post-header-banner' : '' %>"
+    <% if (banner) { %>
+    style="--banner-image: url('<%= url_for(banner) %>')"
+    <% } else if (theme.is_article_img) { %>
+    style="background: url('<%= theme.default_cover %>')"
+    <% } %>
 >
     <div class="post-header-background-content">
         <ul class="post-header-tag">
             <% if(page.tags && page.tags.data.length) { %>
             <% page.tags.data.forEach((item, index) => { %>
-            <li><a href="/tags/<%- item.name %>"><%= item.name %></a></li>
+            <li><a href="<%= url_for(item.path) %>"><%= item.name %></a></li>
             <% }) %>
             <% } %>
         </ul>
         
-        <h1 style="font-size:3em;-webkit-text-stroke: 0.2px #000000;"><%- page.title %></h1>
+        <h1 style="-webkit-text-stroke: 0.2px #000000;"><%- page.title %></h1>
         <div class="post-header-info">
             <div class="post-header-info-author">
                 <% if(theme.is_article_img) { %>

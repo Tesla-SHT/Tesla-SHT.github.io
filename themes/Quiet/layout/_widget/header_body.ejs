@@ -5,5 +5,8 @@
         </span>
 
         <h2><%- message %></h2>
+        <% if (is_home() && page.current === 1 && config.home_news) { %>
+            <a class="home-news" href="<%= url_for(config.home_news.url) %>"><%= config.home_news.text %></a>
+        <% } %>
     </div>
 </div>

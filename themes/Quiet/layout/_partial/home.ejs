@@ -13,7 +13,7 @@
 						var postCover = post.cover || fallbackCover;
 					%>
 					<a href="<%- url_for(post.path) %>" class="post-block-content">
-						<img src="<%= postCover %>" alt="Quiet">
+						<img src="<%= postCover %>" alt="<%= post.cover_alt || '' %>">
 						<div class="post-block-content-info">
 							<h2><%= post.title %></h2>
 							<span class="post-block-content-info-excerpt">
@@ -50,7 +50,7 @@
 							<h2 class="post-card-title">
 								<%= post.title %>
 							</h2>
-							<img src="<%= postCover %>" alt="Quiet">
+							<img src="<%= postCover %>" alt="<%= post.cover_alt || '' %>">
 						</a>
 						<div class="post-card-meat">
 							<div class="meat-info">
