@@ -64,7 +64,7 @@ web_analytics:
 # 评论 
 gitalk:
   clientID: Ov23liKailJtkmjTAZy6
-  clientSecret: 9dfc4b9fe1daea1961070e6a9ea76f3036b0df9c
+  clientSecret: ''  # Keep Gitalk disabled on the static site to avoid exposing OAuth credentials.
   repo: Blog_Image
   owner: Tesla-SHT
   admin: ['Tesla-SHT']
